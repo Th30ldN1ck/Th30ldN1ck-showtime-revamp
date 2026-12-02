@@ -35,7 +35,7 @@ function hero(s) {
   if (!slides.length) return '';
   return `<section class="hero">
     <div class="hero-track">${slides.map(it => `<div class="slide">
-      <a ${link(it)}>${`<img src="${esc(it.poster)}" alt="">`}</a>
+      <a ${link(it)}>${`<img src="${esc(TABLET() && it.land || it.tall || it.poster)}" alt="">`}</a>
       <div class="slide-body"><h2>${esc(it.t)}</h2><p>${esc(it.syn)}</p>
         <div class="hero-ctas">
           <a class="btn-play" ${link(it)}><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="m10 7.5 6 4.5-6 4.5z"/></svg>รับชมตอนนี้</a>
@@ -139,18 +139,22 @@ function HeroMatch(h) {
     ? `<div class="hm-teams"><span class="hm-side">${crest(m.sides[0])}<b>${esc(m.sides[0])}</b></span>${mid}<span class="hm-side">${crest(m.sides[1])}<b>${esc(m.sides[1])}</b></span></div>`
     : `<div class="hm-teams hm-solo"><b class="hm-event">${esc(m.event)}</b>${mid}</div>`}</div>`;
 }
-// VOD slides with a live slide after every two of them: TMDB's trending titles (api/now-hero.js: textless posters made
-// for portrait, so the tall hero stays sharp), or if TMDB isn't available the NOW feed's own hero titles, their wide
-// textless art cropped tall (softer: the crop enlarges it) with their title logo
+// VOD slides with a live slide after every two of them: the NOW feed's own hero titles with the app's clean tall
+// posters (`tall`) and their title logo; without those TMDB's trending titles (api/now-hero.js: textless posters), else
+// the feed's wide textless art cropped tall (softer: the crop enlarges it)
 const metaA = (series, genre, year, rate) => `${[series ? 'ซีรีส์' : 'ภาพยนตร์', genre, year].filter(Boolean).map(esc).join(' · ')}${rate ? ` <i class="rate">${esc(rate)}</i>` : ''}`;
 function heroSlides(s) {
-  const vod = TMDB_HERO.length
+  const own = s.items.filter(it => /^tvs-(movie|series)$/.test(it.type) && it.tall).slice(0, HERO_SLIDES);
+  const vod = own.length
+    ? own.map(it => ({ art: it.tall, wide: it.land || it.tall, bg: it.tall, logo: it.logo, t: it.t, href: link(it), badge: feedBadge(it),
+        meta: exclMeta(it), cls: 'hc-own', metaA: metaA(it.type === 'tvs-series', (it.genres || []).map(g => GENRE_TH[g]).find(Boolean), it.year, it.rate) }))
+    : TMDB_HERO.length
     // the glow behind the card (bg) is the poster the card shows: TMDB's backdrop is a different still, often in other colours
-    ? TMDB_HERO.map(h => ({ art: h.art, bg: h.art, logo: h.logo, t: h.t, href: `href="${NOW_APP}/watch/${h.type}/${h.id}" target="_blank" rel="noopener"`,
+    ? TMDB_HERO.map(h => ({ art: h.art, wide: h.wide || h.bg, bg: h.art, logo: h.logo, t: h.t, href: `href="${NOW_APP}/watch/${h.type}/${h.id}" target="_blank" rel="noopener"`,
         badge: esc(h.tag || ''), meta: metaLine(h.rate, [h.year, h.genre]), cls: 'hc-tall',
         // ใหม่ 2 (Apple-style): "ภาพยนตร์ · สยองขวัญ · 2026" then the rating chip
         metaA: metaA(h.type === 'tv', h.genre, h.year, h.rate) }))
-    : s.items.filter(it => /^tvs-(movie|series)$/.test(it.type) && it.land).slice(0, HERO_SLIDES).map(it => ({ art: it.land, bg: it.land,
+    : s.items.filter(it => /^tvs-(movie|series)$/.test(it.type) && it.land).slice(0, HERO_SLIDES).map(it => ({ art: it.land, wide: it.land, bg: it.land,
         logo: it.logo, t: it.t, href: link(it), badge: feedBadge(it), meta: exclMeta(it), cls: 'hc-feed',
         metaA: metaA(it.type === 'tvs-series', (it.genres || []).map(g => GENRE_TH[g]).find(Boolean), it.year, it.rate) }));
   const out = [];
@@ -172,7 +176,9 @@ function liveStatus(h) {
 // live cards (MONOMAX-style): the event's landscape picture framed at the top over a blurred copy of itself, so its
 // baked-in text doesn't fight the card's own parts below
 const liveArt = h => `<img class="lv-blur" src="${esc(h.bg)}" alt="" loading="lazy"><img class="lv-frame" src="${esc(h.bg)}" alt="" loading="lazy">`;
-const HeroArt = h => h.match ? `<span class="hc-art lv">${liveArt(h)}</span>` : `<span class="hc-art">${img(h.art, '')}</span>`;
+// on a tablet both heroes are wide (ใหม่ 2 full bleed, ใหม่ a wide card as on Disney+), so they take the wide picture
+const artFor = h => TABLET() && h.wide || h.art;
+const HeroArt = h => h.match ? `<span class="hc-art lv">${liveArt(h)}</span>` : `<span class="hc-art">${img(artFor(h), '')}</span>`;
 const HeroBadge = h => h.cls === 'hc-live' || !h.badge ? '' : `<i class="hc-badge">${h.badge}</i>`;
 const HeroLogo = h => h.match ? HeroMatch(h) : h.logo ? `<img class="hc-logo" src="${esc(h.logo)}" alt="${esc(h.t)}">` : `<b class="hc-tt">${esc(h.t)}</b>`;
 const HeroMeta = h => h.cls === 'hc-live'
@@ -313,7 +319,7 @@ function heroFade(s) {
   if (!slides.length) return '';
   HF_SLIDES = slides;
   return `<section class="hf hc-apple">
-    ${slides.map((h, i) => `<div class="hf-art${i ? '' : ' on'}${h.match ? ' lv' : ''}" data-watch="${esc(watchKey(h.href))}">${h.match ? liveArt(h) : img(h.art, '')}</div>`).join('')}
+    ${slides.map((h, i) => `<div class="hf-art${i ? '' : ' on'}${h.match ? ' lv' : ''}" data-watch="${esc(watchKey(h.href))}">${h.match ? liveArt(h) : img(artFor(h), '')}</div>`).join('')}
     <div class="hf-body">
       <div class="hf-logos">${slides.map((h, i) => `<div class="hf-slide${i ? '' : ' on'}">${HeroLogo(h)}${HeroMeta(h)}</div>`).join('')}</div>
       <div class="hf-ctas">${HeroActions(slides[0])}</div>
@@ -1274,22 +1280,23 @@ function tabs() {
   }));
 }
 
-// Desktop: scale the 393×852 frame to fit the window. The demo switch sits beside the phone when there's room at
+// Desktop: scale the frame (393×852 phone, 1180×820 tablet) to fit the window. The demo switch sits beside the phone when there's room at
 // that size (frame bezel + gap + switch card), otherwise above it (body.demo-top, more top padding). Phones: full
 // screen, no zoom.
 function fitFrame() {
   const phone = document.querySelector('.phone'), demo = document.querySelector('.demo'), small = matchMedia('(max-width: 500px)');
-  const zoomFor = pad => Math.min(1, (innerHeight - pad) / 852, (innerWidth - 40) / 393);
+  const zoomFor = pad => Math.min(1, (innerHeight - pad) / FRAME()[1], (innerWidth - 40) / FRAME()[0]);
   const fit = () => {
-    if (small.matches) { phone.style.transform = phone.style.margin = ''; document.body.classList.remove('demo-top'); return; }
+    if (small.matches || document.body.classList.contains('dev-real')) { phone.style.transform = phone.style.margin = ''; document.body.classList.remove('demo-top'); return; }
     document.body.classList.remove('demo-top');
+    const [W, H] = FRAME();
     let z = zoomFor(52);
-    const side = (innerWidth - 393 * z) / 2 - 14 * z;          // free space left of the bezel
+    const side = (innerWidth - W * z) / 2 - 14 * z;          // free space left of the bezel
     if (side < demo.offsetWidth + 20 + 6) { document.body.classList.add('demo-top'); z = zoomFor(94); }
     // scale with a transform, not CSS zoom (zoom makes scroll-snapping jitter in Chrome); negative margins shrink the
     // layout box to the scaled size so the frame still centres and the switch sits beside it
     phone.style.transform = z < 1 ? `scale(${z})` : '';
-    phone.style.margin = z < 1 ? `${(852 * z - 852) / 2}px ${(393 * z - 393) / 2}px` : '';
+    phone.style.margin = z < 1 ? `${(H * z - H) / 2}px ${(W * z - W) / 2}px` : '';
   };
   fit(); addEventListener('resize', fit);
   document.fonts.ready.then(fit);   // the switch card is narrower once Better Together has loaded
@@ -1315,6 +1322,41 @@ let LOOK = (() => {
   try { if (q) localStorage.setItem(LOOK_KEY, q); saved = localStorage.getItem(LOOK_KEY); } catch (e) {}
   return LOOKS.includes(q || saved) ? q || saved : 'classic';
 })();
+
+// Demo switch between the phone and the tablet layout (?device=phone|tablet, also remembered). The tablet is an
+// 11" iPad in landscape (1180×820 points): the same cards at the same sizes, so more of them fit across (TVS NOW
+// design system §7), a wide hero, content pages as a centred sheet and an upright player. A real tablet (wide touch
+// screen) opens in it full screen.
+const DEVICE_KEY = 'now-app-device';
+const REAL_TABLET = matchMedia('(min-width: 744px) and (pointer: coarse)').matches;
+let DEVICE = (() => {
+  const q = new URLSearchParams(location.search).get('device');
+  let saved = null;
+  try { if (q) localStorage.setItem(DEVICE_KEY, q); saved = localStorage.getItem(DEVICE_KEY); } catch (e) {}
+  const d = q || saved;
+  return d === 'tablet' || d === 'phone' ? d : REAL_TABLET ? 'tablet' : 'phone';
+})();
+const TABLET = () => DEVICE === 'tablet';
+const FRAME = () => TABLET() ? [1180, 820] : [393, 852];
+function deviceToggle(onChange) {
+  const buttons = document.querySelectorAll('.look button[data-d]');
+  const paint = () => {
+    document.body.classList.toggle('dev-tablet', TABLET());
+    document.body.classList.toggle('dev-real', TABLET() && REAL_TABLET);
+    buttons.forEach(b => b.classList.toggle('on', b.dataset.d === DEVICE));
+    dispatchEvent(new Event('resize'));   // fitFrame
+  };
+  buttons.forEach(b => b.onclick = () => {
+    if (b.dataset.d === DEVICE) return;
+    DEVICE = b.dataset.d;
+    try { localStorage.setItem(DEVICE_KEY, DEVICE); } catch (e) {}
+    const u = new URL(location.href);
+    if (u.searchParams.has('device')) { u.searchParams.set('device', DEVICE); history.replaceState(null, '', u.pathname + u.search); }
+    document.querySelectorAll('.phone > .detail, .phone > .mpage, .phone > .np').forEach(el => el.remove());
+    paint(); onChange();
+  });
+  paint();
+}
 
 // Header destinations. เดิม: the app's three outlined text pills. ใหม่: Disney+-style pill components (icon + label) in
 // a sideways-scrolling row that has room for more destinations.
@@ -1520,7 +1562,7 @@ function openDetail(d) {
     el.className = 'detail';
     el.innerHTML = '<div class="dt-scroll"></div>';
     el.addEventListener('click', e => {
-      if (e.target.closest('.dt-x')) { if (!el.closing) { el.closing = true; closeDetail(el); } return; }
+      if (e.target.closest('.dt-x') || e.target === el) { if (!el.closing) { el.closing = true; closeDetail(el); } return; }
       if (e.target.closest('[data-share]') && navigator.share) return navigator.share({ title: el.dt.t, url: `${NOW_APP}/watch/${el.dt.type}/${el.dt.id}` }).catch(() => {});
       if (e.target.closest('.dt-remind')) { REMINDERS.has(el.dt.id) ? REMINDERS.delete(el.dt.id) : REMINDERS.add(el.dt.id); syncReminders(); return paint(true); }
       if (e.target.closest('.dt-play')) { e.preventDefault(); return nowPlayer(el.dt); }   // a free user never gets here (iap.js)
@@ -1594,7 +1636,8 @@ function nowPlayer(d) {
     const sk = e.target.closest('[data-skip]'), bar = e.target.closest('.np-bar');
     if (e.target.closest('.np-pp')) playing = !playing;
     else if (sk) t = Math.min(len, Math.max(0, t + +sk.dataset.skip));
-    else if (bar && !live) { const r = bar.getBoundingClientRect(); t = Math.round(len * (e.clientY - r.top) / r.height); }   // turned a quarter: the bar runs top to bottom on screen
+    else if (bar && !live) { const r = bar.getBoundingClientRect();   // on a phone it's turned a quarter: the bar runs top to bottom on screen
+      t = Math.round(len * (TABLET() ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height)); }
     else if (!e.target.closest('button')) return el.classList.add('idle');
     paint(); wake();
   });
@@ -1618,6 +1661,8 @@ function wireDetails(screen) {
 }
 
 (async () => {
+  document.body.classList.toggle('dev-tablet', TABLET());
+  document.body.classList.toggle('dev-real', TABLET() && REAL_TABLET);
   fitFrame();
   clock();
   tabs();
@@ -1636,6 +1681,7 @@ function wireDetails(screen) {
     const draw = () => { screen.innerHTML = render(shelves); wire(screen); };
     document.dispatchEvent(new CustomEvent('now-home', { detail: shelves }));   // for page add-ons like now-appCP
     lookToggle(draw);
+    deviceToggle(draw);
     draw();
     setTimeout(loadDetails, 1500);   // ready before the first tap, usually
   } catch (e) {

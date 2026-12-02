@@ -460,7 +460,7 @@ body.look-new .phone.scrolled .topbar { box-shadow: 0 1px 0 rgba(255,255,255,.06
 .hc-card::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent 45%, rgba(10,10,14,.6) 66%, rgba(10,10,14,.96)); }
 .hc-body { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 18px 20px; text-align: center; }
 .hc-logo { display: block; max-width: 84%; max-height: 120px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 2px 12px rgba(0,0,0,.5)); }
-.hc-feed .hc-logo { width: 90%; height: 120px; max-width: none; object-position: center bottom; }
+.hc-feed .hc-logo, .hc-own .hc-logo { width: 90%; height: 120px; max-width: none; object-position: center bottom; }
 .hc-tt { font-size: 30px; line-height: 1.15; text-shadow: 0 2px 10px #000; }
 .hc-badge { font-style: normal; font-size: 12.5px; font-weight: 500; line-height: 1; padding: 5px 9px 4px; border-radius: 4px; background: #fff; color: #111; order: -1; }
 .hc-body .excl-meta { position: static; }
@@ -915,3 +915,101 @@ body.look-new #screen .hub .row > .poster { width: calc((100cqw - 2 * var(--pad)
   background: #0d1a5c; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
 /* a club's real crest on the hero's match card (crest): a white disc like the round badges elsewhere */
 .hm-flag.hm-badge { width: 56px; height: 56px; padding: 7px; border-radius: 50%; background: #fff; object-fit: contain; }
+
+/* ---------- tablet (body.dev-tablet, the demo's แท็บเล็ต / ?device=tablet; app.js DEVICE) ----------
+   An 11" iPad in landscape, 1180×820 points. Same cards at the same sizes, so more fit across (TVS NOW design system
+   §7); wider gutters; a wide, shorter hero; content pages as a centred sheet over the dimmed home; the player upright.
+   iPad's status bar is 24pt, so everything that sat under the phone's 54pt bar moves up. */
+body.dev-tablet { --pad: 32px; }
+body.dev-tablet .phone { width: 1180px; height: 820px; border-radius: 30px; box-shadow: 0 0 0 16px #0c0c0d, 0 0 0 18px #3b3b40, 0 40px 90px rgba(0,0,0,.6); }
+body.dev-tablet .statusbar { height: 24px; padding: 0 24px; font-size: 13px; }
+body.dev-tablet .sb-right { gap: 6px; font-size: 12px; }
+body.dev-tablet .sb-right svg { width: 15px; height: 10px; }
+body.dev-tablet .sb-batt { font-size: 11px; line-height: 15px; padding: 0 4px; }
+body.dev-tablet .topbar { top: 24px; padding: 8px var(--pad) 12px; }
+body.dev-tablet.look-new .phone.scrolled .topbar::before { top: -24px; }
+body.dev-tablet .tb-icons { padding-right: 0; }
+body.dev-tablet.look-new .tb-pills { margin: 12px calc(-1 * var(--pad)) 0; padding: 0 var(--pad); }
+body.dev-tablet .homebar { width: 320px; margin-left: -160px; }
+/* the tab bar: a floating capsule centred under the content, not edge to edge */
+body.dev-tablet .tabbar { --w: 460px; left: calc(50% - 230px); bottom: 22px; }
+body.dev-tablet .phone.min .tabbar { --w: 54px; left: calc(50% - 27px); }
+body.dev-tablet .phone::after { height: 110px; }
+
+/* heroes */
+body.dev-tablet .slide img { aspect-ratio: 1180 / 600; object-position: 50% 25%; }
+body.dev-tablet .slide::after { aspect-ratio: 1180 / 600; }
+body.dev-tablet .slide-body p { max-width: 560px; }
+body.dev-tablet .hc { padding-top: 132px; }
+/* ใหม่: one wide card in the middle with its neighbours peeking at the sides (Disney+ on iPad / web): the wide picture,
+   logo, meta and buttons at the left over a side shade, a live event's picture framed at the right */
+body.dev-tablet .hc:not(.hc-apple) .hc-track { --hc-w: calc(100cqw - 112px); gap: 16px; }
+body.dev-tablet .hc:not(.hc-apple) .hc-card { aspect-ratio: 1068 / 440; border-radius: 18px; transform: scale(.96); }
+body.dev-tablet .hc:not(.hc-apple) .hc-card.on { transform: none; }
+body.dev-tablet .hc:not(.hc-apple) .hc-art { inset: 0 -12%; }   /* room for the parallax at this width */
+body.dev-tablet .hc:not(.hc-apple) .hc-art.lv { inset: 0; }
+body.dev-tablet .hc:not(.hc-apple) .hc-card::before,
+body.dev-tablet .hc:not(.hc-apple) .hc-live.hc-card::before {
+  background: linear-gradient(90deg, rgba(10,10,14,.88), rgba(10,10,14,.5) 36%, transparent 62%), linear-gradient(transparent 55%, rgba(10,10,14,.55));
+}
+body.dev-tablet .hc:not(.hc-apple) .hc-body { top: 0; right: auto; width: 470px; justify-content: center; align-items: flex-start; padding: 0 0 0 52px; text-align: left; }
+body.dev-tablet .hc:not(.hc-apple) .hc-logo { max-width: 380px; max-height: 140px; object-position: left bottom; }
+body.dev-tablet .hc:not(.hc-apple) :is(.hc-feed, .hc-own) .hc-logo { width: 380px; height: 130px; }
+body.dev-tablet .hc:not(.hc-apple) .excl-meta { justify-content: flex-start; }
+body.dev-tablet .hc:not(.hc-apple) .lv .lv-frame { left: auto; right: 44px; top: 50%; width: 520px; transform: translateY(-50%) !important; }
+body.dev-tablet .hc:not(.hc-apple) .hm { align-items: flex-start; }
+body.dev-tablet .hc:not(.hc-apple) .hm-solo { justify-items: start; }
+body.dev-tablet .hc:not(.hc-apple) .hm-event { text-align: left; }
+/* ใหม่ 2: Apple TV on iPad – the wide picture full bleed, the logo, meta and buttons at the bottom left */
+body.dev-tablet .hf, body.dev-tablet .hc-apple .hc-card { aspect-ratio: 1180 / 640; }
+body.dev-tablet .hf-body { align-items: flex-start; right: auto; width: 520px; bottom: 44px; padding: 0 0 0 48px; }
+body.dev-tablet .hf-slide { align-items: flex-start; text-align: left; }
+body.dev-tablet .hf-slide .hc-logo { max-width: 420px; max-height: 150px; object-position: left bottom; }
+body.dev-tablet .hf-slide .excl-meta { justify-content: flex-start; }
+body.dev-tablet .hf::after, body.dev-tablet .hc-apple .hc-card::before {
+  background: linear-gradient(rgba(0,0,0,.5), transparent 20%), linear-gradient(transparent 55%, rgba(0,0,0,.75) 85%, #000),
+    linear-gradient(90deg, rgba(0,0,0,.6), transparent 55%);
+}
+body.dev-tablet .hc-apple .hc-body { align-items: flex-start; right: auto; width: 520px; padding: 0 0 44px 48px; text-align: left; }
+body.dev-tablet .hc-apple .hc-logo { max-width: 420px; max-height: 150px; }
+body.dev-tablet .hc-apple .excl-meta { justify-content: flex-start; }
+body.dev-tablet .hc-apple .dots, body.dev-tablet .hf .dots { justify-content: flex-end; padding-right: 48px; }
+/* live slides on the wide hero: the event's picture framed at the right, its card at the left */
+body.dev-tablet .hf-art.lv .lv-frame { left: auto; right: 48px; top: 96px; width: 560px; }
+body.dev-tablet .hc-apple .lv .lv-frame { left: auto; right: 48px; top: 96px; width: 560px; }
+body.dev-tablet .hc-apple.hc .hc-live .hc-body, body.dev-tablet .hf .hm { width: 420px; }
+/* ใหม่ sizes rail posters as a third of the screen; on a tablet they keep a poster's size, about seven across */
+body.dev-tablet .cat .row > .poster, body.dev-tablet.look-new #screen .shelf:not(.hub):not(.bgh):not(.shorts):not(.tx) > .row > .poster,
+body.dev-tablet.look-new #screen .hub .row > .poster { width: 148px; }
+/* a live slide's card on the wide hero lines up left with the titles' */
+body.dev-tablet .hf .hm, body.dev-tablet .hc-apple .hm { align-items: flex-start; }
+body.dev-tablet .hf .hm-solo, body.dev-tablet .hc-apple .hm-solo { justify-items: start; }
+body.dev-tablet .hf .hm-event, body.dev-tablet .hc-apple .hm-event { text-align: left; }
+body.dev-tablet .bgh-img { aspect-ratio: 1180 / 440; }
+body.dev-tablet .bgh-body { margin-top: -140px; }
+
+/* content detail: a centred sheet; the dimmed space around it closes it */
+body.dev-tablet .detail { inset: 24px 0 0; border-radius: 0; background: rgba(0,0,0,.72); overflow: visible; }
+body.dev-tablet .detail .dt-scroll { width: 720px; margin: 24px auto 0; height: calc(100% - 24px); border-radius: 16px 16px 0 0; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+body.dev-tablet .dt-art { border-radius: 16px 16px 0 0; overflow: hidden; }
+body.dev-tablet .dt-grid { grid-template-columns: repeat(5, 1fr); }
+
+/* see more and category pages: full width; lists go to columns */
+body.dev-tablet .mpage, body.dev-tablet .pk-page { inset: 24px 0 0; }
+body.dev-tablet .mp-evs, body.dev-tablet .cat-evs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; align-items: start; }
+body.dev-tablet .sc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; padding: 0 var(--pad); }
+body.dev-tablet .pk-scroll { width: 640px; margin: 0 auto; padding-left: 0; padding-right: 0; }
+body.dev-tablet .as-sheet { justify-content: center; }
+body.dev-tablet .as-card { max-width: 480px; }
+
+/* the player: the tablet is already landscape, so no quarter turn */
+body.dev-tablet .np-land { width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); }
+@keyframes np-turn-tab { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
+body.dev-tablet .np-land { animation-name: np-turn-tab; }
+
+/* a real tablet: full screen like a phone, no frame */
+body.dev-tablet.dev-real { display: block; padding: 0; background: var(--bg); }
+body.dev-tablet.dev-real .phone { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; }
+body.dev-tablet.dev-real .homebar { display: none; }
+body.dev-real .demo { position: fixed; z-index: 90; top: auto; bottom: 90px; left: 12px; }
+@media (max-width: 500px) { .demo .look:has([data-d]) { display: none; } }   /* a phone is a phone */

@@ -69,6 +69,8 @@ async function slide(t, rank) {
     id: d.id, type, rank, t: d.title || d.name, tags: tags(d, type, rank),
     art: `${IMG}/w780${poster.file_path}`, bg: d.backdrop_path ? `${IMG}/w780${d.backdrop_path}` : `${IMG}/w342${poster.file_path}`,
     logo: `${IMG}/w500${logo.file_path}`,
+    // the tablet's wide hero: a textless backdrop, else the plain one
+    wide: (b => b ? `${IMG}/w1280${b.file_path}` : d.backdrop_path ? `${IMG}/w1280${d.backdrop_path}` : '')(byLang(d.images.backdrops || [], [null])),
     year: (d.release_date || d.first_air_date || '').slice(0, 4), rate: rating(d, type),
     genre: ((d.genres || [])[0] || {}).name || '',
     // for the content detail page

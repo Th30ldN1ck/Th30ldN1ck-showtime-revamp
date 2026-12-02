@@ -19,7 +19,8 @@ function item(d, shelfType) {
   if (type === 'sfv') out.genres = d.genres || [];
   if (shelfType === 'hero_banner_shelf' || shelfType === 'only_now_shelf' || type === 'sfv') out.syn = (d.synopsis || set.campaign_description_th || '').trim();
   if (shelfType === 'hero_banner_shelf') {
-    Object.assign(out, { logo: d.title_logo || '', cta: set.button_text_th || '', genres: d.genres || [], year: d.release_year || '',
+    // square_image is misnamed: the tall textless poster (1118x2048) the app's own hero shows, title and logo apart
+    Object.assign(out, { tall: tl.square_image || '', logo: d.title_logo || '', cta: set.button_text_th || '', genres: d.genres || [], year: d.release_year || '',
       rate: d.rate || '', pub: Date.parse(d.publish_date) || 0 });
   }
   if (shelfType === 'only_now_shelf') Object.assign(out, { genres: d.genres || [], year: d.release_year || '', rate: d.rate || '' });
