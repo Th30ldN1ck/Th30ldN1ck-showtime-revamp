@@ -223,7 +223,6 @@ img { display: block; }
 .pk { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: 20px; background: rgba(18, 18, 22, .94); backdrop-filter: blur(12px);
   border: 2px solid #2a2a30; transition: transform .25s var(--ease), opacity .25s, box-shadow .25s; }
 .pk.has-rec { border-color: rgba(251, 0, 141, .7); }
-.pk.sport { border-color: rgba(43, 213, 118, .45); }
 .pk.gold { border-color: #d9a43a; }
 .pk-row:has(.focus) .pk:not(.focus) { opacity: .55; }
 .pk.focus { transform: translateY(-12px); box-shadow: 0 0 0 4px #fff, 0 30px 60px rgba(0, 0, 0, .5); }
@@ -232,7 +231,6 @@ img { display: block; }
 .gold .pk-rec { background: linear-gradient(90deg, #e3a83a, #c98a1c); }
 .pk { --tier: #d1d1d1; background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--tier) 22%, transparent), transparent 70%), rgba(18, 18, 22, .94); overflow: hidden; }
 .pk.has-rec { --tier: #fb008d; }
-.pk.sport { --tier: #2bd576; }
 .pk.gold { --tier: #f5c518; }
 .pk::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--tier); }
 .pk-body { flex: 1; padding: 44px 32px 28px; position: relative; display: flex; flex-direction: column; }
@@ -248,7 +246,7 @@ img { display: block; }
 .pk li { display: flex; gap: 14px; align-items: flex-start; }
 .pk li svg { flex: none; margin-top: 4px; color: var(--magenta); }
 .pk li svg { color: var(--tier); }
-.pk:not(.has-rec):not(.sport):not(.gold) li:not(.no) svg { color: var(--magenta); }
+.pk:not(.has-rec):not(.gold) li:not(.no) svg { color: var(--magenta); }
 .pk-apps { display: flex; gap: 14px; min-height: 80px; margin-top: 32px; }
 .pk-apps span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .pk-apps img { width: 56px; height: 56px; border-radius: 14px; background: #000; }
@@ -323,7 +321,6 @@ img { display: block; }
   background: linear-gradient(160deg, color-mix(in srgb, var(--tier) 38%, #151518) 0%, #151518 55%); border: 2px solid color-mix(in srgb, var(--tier) 55%, transparent);
   box-shadow: 0 40px 80px rgba(0, 0, 0, .5); animation: pass-in .6s cubic-bezier(.2, 1.3, .4, 1) both; }
 .pass.rec { --tier: #fb008d; }
-.pass.sport { --tier: #2bd576; }
 .pass.max { --tier: #f5c518; }
 .pass-top { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 28px; }
 .pass .pk-ic { margin: 0; }
@@ -696,7 +693,7 @@ img { display: block; }
 .pk-row:has(.focus) .pk:not(.focus) { opacity: 1; filter: brightness(.72); }
 .pk-who { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 4px 14px; border-radius: 8px; font-size: 22px; line-height: 32px; font-weight: 700;
   color: var(--tier); background: color-mix(in srgb, var(--tier) 16%, transparent); }
-.pk:not(.has-rec):not(.sport):not(.gold) .pk-who { color: #fff; background: rgba(255, 255, 255, .12); }
+.pk:not(.has-rec):not(.gold) .pk-who { color: #fff; background: rgba(255, 255, 255, .12); }
 .pk .pk-price { margin: 18px 0 18px; }
 .pk ul { font-size: 26px; line-height: 36px; color: #ececec; }
 
@@ -724,9 +721,8 @@ img { display: block; }
 .keys kbd { padding: 2px 8px; }
 .cases button { padding: 2px 8px; }
 .demo { gap: 8px; right: 24px; }
-.sport .pk-rec { background: var(--tier); color: #000; }
-/* each card wears its own colour (sport plans too): the border, a big faint copy of its icon in the corner */
-.pk.sport, .pk.gold, .pk.has-rec { border-color: color-mix(in srgb, var(--tier) 55%, transparent); }
+/* the recommended card and MAX wear their colour on the border too; a big faint copy of the icon in the corner */
+.pk.gold, .pk.has-rec { border-color: color-mix(in srgb, var(--tier) 55%, transparent); }
 .pk-mark { position: absolute; right: -36px; bottom: -36px; width: 220px; height: 220px; color: var(--tier); opacity: .09; pointer-events: none; }
 .pk-mark svg { width: 100%; height: 100%; display: block; }
 .pk.focus .pk-mark { opacity: .16; }
@@ -742,7 +738,7 @@ img { display: block; }
 .pk-screens { display: flex; align-items: center; gap: 6px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, .1); color: var(--tier); }
 .pk-screens svg { width: 30px; height: 30px; flex: none; }
 .pk-screens span { margin-left: 8px; font-size: 22px; line-height: 30px; font-weight: 700; color: #fff; }
-.pk:not(.has-rec):not(.sport):not(.gold) .pk-screens svg { color: #fff; }
+.pk:not(.has-rec):not(.gold) .pk-screens svg { color: #fff; }
 .pk-apps { margin-top: auto; padding-top: 20px; min-height: 0; }
 .pk-apps:empty { display: none; }
 .pk-go { margin-top: 20px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 24px; font-weight: 700;
@@ -1065,3 +1061,14 @@ body.clean .demo { display: none !important; }
 .pr-cs b { font-size: 30px; line-height: 44px; color: #fff; }
 .pr-cs em { font-style: normal; color: #fff; font-weight: 500; }
 .pr-after { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* the test's OTP SMS: a phone-style notification dropping in at top right, its code then types itself in */
+.sms { position: absolute; top: 48px; right: 64px; width: 700px; display: flex; gap: 20px; padding: 22px 26px; border-radius: 28px;
+  background: rgba(58, 58, 60, .92); backdrop-filter: blur(20px); box-shadow: 0 16px 48px rgba(0, 0, 0, .5); animation: sms-in .45s cubic-bezier(.2, .9, .3, 1.15) both; }
+.sms-ic { flex: none; width: 56px; height: 56px; border-radius: 14px; background: #34c759; display: grid; place-items: center; color: #fff; }
+.sms-ic svg { width: 32px; height: 32px; }
+.sms b { display: block; font-size: 20px; line-height: 28px; color: var(--text-2); font-weight: 500; }
+.sms p { margin: 2px 0 0; font-size: 22px; line-height: 32px; color: #fff; }
+.sms strong { font-weight: 700; letter-spacing: .04em; }
+@keyframes sms-in { from { opacity: 0; transform: translateY(-40px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .sms { animation: none; } }

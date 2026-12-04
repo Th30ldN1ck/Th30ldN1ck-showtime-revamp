@@ -264,6 +264,7 @@ document.addEventListener('click', e => {
   if (ac) return setActivate(ac.dataset.activate);
   const bd = e.target.closest('[data-bind]');
   if (bd) return setBind(bd.dataset.bind);
+  const tm = e.target.closest('[data-tmn]'); if (tm) return setTmn(tm.dataset.tmn);
   const sp = e.target.closest('[data-splash]'); if (sp) return setSplash(sp.dataset.splash);
   if (e.target.closest('[data-sound]')) return toggleSound();
   if (e.target.closest('[data-restart]')) return location.reload();

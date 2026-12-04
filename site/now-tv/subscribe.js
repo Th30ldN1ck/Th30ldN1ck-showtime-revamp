@@ -3,16 +3,16 @@
 // TrueOnline internet bill (or a TrueMoney QR). Shares app.js's globals; while an overlay is up, app.js hands it the
 // remote keys (`OV`).
 // the current NOW packages that play on a TV; the sport family from the clone catalog's Sport tiers. Each card reads top to
-// bottom in the same order so they compare by position: who it's for (`who`, own icon `ic` and colour `hex`), price,
+// bottom in the same order so they compare by position: who it's for (`who`; its colour from `tierOf`), price,
 // screens (drawn as TVs), two lines on what's in it (`lines`; ENT299 starts "ทุกอย่างใน ENT199" instead of repeating
 // it), partner apps (/img/packages/, optional tier label under the icon)
 const TV_PLANS = [
   { id: 'ent199', name: 'ENT199', who: 'สำหรับคุณคนเดียว', price: 199, screens: 1, apps: [['netflix', 'Mobile']], lines: ['หนัง ซีรีส์ อนิเมะ', '13 ช่องชั้นนำ'] },
   { id: 'ent299', name: 'ENT299', who: 'สำหรับครอบครัว', price: 299, screens: 2, rec: 'ยอดนิยม', apps: [['netflix', 'Mobile'], ['iqiyi'], ['wetv']], lines: ['ทุกอย่างใน ENT199', 'เพิ่ม iQIYI และ WeTV'] },
   // Football ฿199 (Thai League + futsal; football titles only), Sport ฿499, Sport 2 screens ฿699
-  { id: 'football', name: 'FOOTBALL199', hex: '#2bd576', who: 'สำหรับแฟนบอลไทย', price: 199, screens: 1, sport: 1, foot: 1, apps: [], lines: ['ไทยลีกและฟุตซอล', '12 ช่องฟุตบอล'] },
-  { id: 'sports', name: 'SPORTS499', hex: '#3b9dff', who: 'สำหรับคอกีฬา', price: 499, screens: 1, sport: 1, rec: 'ยอดนิยม', apps: [], lines: ['กีฬาสดทุกลีก', 'มวยไทยทุกสัปดาห์'] },
-  { id: 'sports2', name: 'SPORTS699', who: 'สำหรับคอกีฬาทั้งบ้าน', hex: '#a66bff', price: 699, screens: 2, sport: 1, apps: [], lines: ['กีฬาสดทุกลีก', 'ดูคนละแมตช์ได้'] },
+  { id: 'football', name: 'FOOTBALL199', who: 'สำหรับแฟนบอลไทย', price: 199, screens: 1, sport: 1, foot: 1, apps: [], lines: ['ไทยลีกและฟุตซอล', '12 ช่องฟุตบอล'] },
+  { id: 'sports', name: 'SPORTS499', who: 'สำหรับคอกีฬา', price: 499, screens: 1, sport: 1, rec: 'ยอดนิยม', apps: [], lines: ['กีฬาสดทุกลีก', 'มวยไทยทุกสัปดาห์'] },
+  { id: 'sports2', name: 'SPORTS699', who: 'สำหรับคอกีฬาทั้งบ้าน', price: 699, screens: 2, sport: 1, apps: [], lines: ['กีฬาสดทุกลีก', 'ดูคนละแมตช์ได้'] },
   { id: 'max', name: 'MAX', who: 'บันเทิงและกีฬาครบ', price: 1599, screens: 4, rec: 'พรีเมียม', gold: 1, apps: [['netflix', 'Basic'], ['iqiyi'], ['wetv'], ['viu']], lines: ['รวม ENT + SPORTS', '60 ช่องชั้นนำ'] },
 ];
 // the lines a pass lists (checkout): what's in it, then screens
@@ -238,9 +238,8 @@ function welcome() {
 }
 // ---- package picker: cards carry a tier colour and icon (ENT white, ENT299 magenta, SPORTS green, MAX gold); the focused
 // plan's tier colour lights the page
-const TIER_HEX = { max: '#f5c518', sport: '#2bd576', ent: '#fb008d' };
-// each plan's own colour, so plans of one family (the three sport ones) still tell apart: `hex` on the plan, else its kind's
-const tierOf = p => p.hex || (p.rec && !p.gold && !p.sport ? '#fb008d' : p.gold || p.sport ? TIER_HEX[kindOf(p)] : '#d1d1d1');
+// a plan's colour, the same rule for entertainment and sport: the recommended one magenta, MAX gold, the rest grey
+const tierOf = p => p.gold ? '#f5c518' : p.rec ? '#fb008d' : '#d1d1d1';
 // the plans that unlock a title: sport (live events, sports genre) -> SPORTS and MAX; everything else -> ENT199, ENT299
 // and MAX. No title (the launch popup) -> every plan
 // channels are sport by name (the feed has no genre for them); live events count as sport
@@ -262,7 +261,7 @@ let BUY_FOR = null;     // the title the viewer was trying to watch when the pur
 function packages(it) {
   BUY_FOR = it || null;
   const plans = plansFor(it);
-  const card = p => `<div class="pk${p.gold ? ' gold' : ''}${p.sport ? ' sport' : ''}${p.rec ? ' has-rec' : ''}" style="--tier:${tierOf(p)}" data-f>${p.rec ? `<i class="pk-rec">${p.rec}</i>` : ''}
+  const card = p => `<div class="pk${p.gold ? ' gold' : ''}${p.rec ? ' has-rec' : ''}" style="--tier:${tierOf(p)}" data-f>${p.rec ? `<i class="pk-rec">${p.rec}</i>` : ''}
       <div class="pk-body"><b class="pk-name">${p.name}</b><span class="pk-who">${p.who}</span>
       <div class="pk-price"><b>${thb(p.price)}</b><span>/เดือน</span></div>
       <div class="pk-screens">${TV_IC}<span>${p.screens > 1 ? `ดูพร้อมกัน ${p.screens} จอ` : 'ดูได้ 1 จอ'}</span></div>
@@ -342,6 +341,7 @@ const STEP_IC = {
 // with the remote)
 const PAY_ALT = [
   { id: 'truemoney', t: 'TrueMoney', logo: '/img/cp/truemoney.png', seed: 1, done: 'TrueMoney', hint: 'สแกน QR บนจอด้วยแอป TrueMoney',
+    get sub() { return TMN_BOUND ? `วอลเล็ต ${TMN_WALLET}` : ''; },
     steps: [['scan', 'สแกนด้วยแอป TrueMoney'], ['pay', 'ยืนยันบนมือถือ'], ['watch', 'ดูบนทีวีได้ทันที']] },
   { id: 'promptpay', sub: 'ทุกธนาคาร', t: 'พร้อมเพย์', logo: 'img/pay-promptpay.svg', seed: 2, done: 'พร้อมเพย์', hint: 'สแกน QR บนจอด้วยแอปธนาคาร',
     steps: [['scan', 'สแกนด้วยแอปธนาคาร'], ['pay', 'ยืนยันในแอป'], ['watch', 'ดูบนทีวีได้ทันที']] },
@@ -375,12 +375,22 @@ function setBind(v) {
   toast(`เคสทดสอบ: บิลทรูออนไลน์${BOUND ? 'เชื่อมบัญชีแล้ว' : 'ยังไม่เชื่อมบัญชี'}`);
 }
 document.querySelectorAll('[data-bind]').forEach(b => b.classList.toggle('on', b.dataset.bind === (BOUND ? 'yes' : 'no')));
+// TrueMoney wallet linked to the TrueID account (?tmn=no, demo bar ทรูมันนี่): then it pays like the bill, one OK, no QR
+const TMN_WALLET = '098-•••-4321';
+let TMN_BOUND = new URLSearchParams(location.search).get('tmn') !== 'no';
+function setTmn(v) {
+  TMN_BOUND = v === 'yes';
+  const u = new URL(location.href); u.searchParams.set('tmn', v); history.replaceState(null, '', u);
+  document.querySelectorAll('[data-tmn]').forEach(b => b.classList.toggle('on', b.dataset.tmn === v));
+  toast(`เคสทดสอบ: TrueMoney ${TMN_BOUND ? 'เชื่อมวอลเล็ตแล้ว' : 'ยังไม่เชื่อมวอลเล็ต'}`);
+}
+document.querySelectorAll('[data-tmn]').forEach(b => b.classList.toggle('on', b.dataset.tmn === (TMN_BOUND ? 'yes' : 'no')));
 const billMethod = () => ({ id: 'trueonline', logo: 'img/pay-trueonline.svg', mark: 1, t: 'บิลทรูออนไลน์', sub: BOUND ? `บัญชี ${TRUEONLINE.account}` : 'ยังไม่ได้เชื่อมบัญชี', tag: 'แนะนำ' });
 // TrueMove H: direct carrier billing, the way app stores charge Thai mobile numbers: the number, then an SMS OTP that
 // also confirms the charge; postpaid lines pay on the next bill, prepaid from the balance (`truemoveForm`)
 const TRUEMOVE = { id: 'truemove', logo: 'img/pay-truemoveh.svg', mark: 1, t: 'บิลทรูมูฟ เอช', sub: 'รายเดือนหรือเติมเงิน · ยืนยันด้วย OTP' };
 const planPass = plan => { const k = kindOf(plan);
-  return passCard({ cls: `${k}${plan.rec && !plan.gold ? ' rec' : ''}`, hex: plan.hex, name: plan.name, price: thb(plan.price), unit: '/เดือน',
+  return passCard({ cls: `${k}${plan.rec && !plan.gold ? ' rec' : ''}`, name: plan.name, price: thb(plan.price), unit: '/เดือน',
     feats: featsOf(plan), foot: 'ต่ออายุทุกเดือน · ยกเลิกได้ทุกเมื่อ' }); };
 // checkout's left side, a test option (demo bar ฝั่งซ้าย, ?summary=pass|title): pass = the plan's NOW pass with its
 // benefits; title = the title being bought for carries on from the plans page, the plan shrunk to one line under it
@@ -411,6 +421,7 @@ const termsToast = () => toast('ต่ออายุอัตโนมัติ
 // fills `el` with what a method does (the bill + confirm bar, or its QR) and starts the QR's wait; returns a stop function
 function payBody(el, plan, id, finish) {
   const alt = PAY_ALT.find(p => p.id === id);
+  if (id === 'truemoney' && TMN_BOUND) { el.innerHTML = '<div class="pgo">กด OK เพื่อยืนยัน · ตัดเงินจากวอลเล็ต TrueMoney</div>'; return () => {}; }
   if (id === 'truemove') { el.innerHTML = '<div class="pgo">กด OK เพื่อใส่เบอร์ · รับรหัส OTP ทาง SMS</div>'; return () => {}; }
   if (!alt) {
     el.innerHTML = `<div class="pgo">${BOUND ? 'กด OK เพื่อยืนยัน · รวมในบิลรอบถัดไป' : 'กด OK เพื่อเชื่อมบัญชีทรูออนไลน์'}</div>`;
@@ -440,6 +451,7 @@ function checkoutList(plan, methods, title = 'เลือกวิธีชำ�
       if (x.dataset.terms) return termsToast();
       if (x.dataset.pay === 'trueonline') return BOUND ? finish('trueonline') : bindForm(plan, relink);
       if (x.dataset.pay === 'truemove') return truemoveForm(plan);
+      if (x.dataset.pay === 'truemoney' && TMN_BOUND) return finish('truemoney');
       if (x.dataset.pay === 'card') return cardForm(plan);
       toast(PAY_ALT.find(p => p.id === x.dataset.pay).hint);
     },
@@ -671,9 +683,17 @@ function truemoveForm(plan) {
       });
     } });
 }
-// a 6-digit SMS code with a reference and a resend countdown; any 6 digits pass in the test
+// a 6-digit SMS code with a reference and a resend countdown; any 6 digits pass in the test. The test's "SMS" arrives
+// as a phone notification after `OTP_SMS_MS` and types itself in (as a phone's OTP autofill would), focus on ยืนยัน
+const OTP_SMS_MS = 2200;
 function otpForm({ title, plan, to, sub, paid, logo }) {
-  const r = ref();
+  const r = ref(), code = String(Math.floor(100000 + Math.random() * 900000));
+  later(OTP_SMS_MS, () => {
+    if (!ov.el.isConnected || ov.el.querySelector('.nf-val i.on')) return;   // gone, or the tester already typing
+    ov.el.insertAdjacentHTML('beforeend', `<div class="sms"><i class="sms-ic">${FIELD_IC.sms}</i><div><b>SMS · ${to}</b>
+      <p>รหัส OTP สำหรับชำระ NOW ${plan.name} คือ <strong>${code}</strong> (รหัสอ้างอิง ${r}) ห้ามบอกรหัสนี้แก่ผู้อื่น</p></div></div>`);
+    [...code].forEach((d, i) => later(900 + i * 110, () => ov.el.isConnected && ov.digit(d)));
+  });
   const ov = numForm({ title, plan, logo, sub, fields: [OTP_FIELD], cta: 'ยืนยัน',
     note: `ส่ง SMS ไปที่ ${to} แล้ว · รหัสอ้างอิง ${r} · <span class="nf-resend">ขอรหัสใหม่ได้ใน 60 วินาที</span>`,
     done(_, f) { later(1000, () => { clearInterval(t); paid(); }); } });
