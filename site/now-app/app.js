@@ -6,10 +6,10 @@ const HERO_SLIDES = 7;
 const TZ = 'Asia/Bangkok';
 
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const img = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : '';
-// the NOW CDN keeps 320 and 640 px wide copies of every picture beside the 2048 px original (…_webp_320.webp); the big
-// Only on NOW cards take the 640 one, so a fling doesn't stall decoding originals
-const dmSized = (src, w) => /^https:\/\/tvs\.dmpcdn\.com\/.+_webp_original\.webp$/.test(src || '') ? src.replace(/_webp_original\.webp$/, `_webp_${w}.webp`) : src;
+// `w` (320 or 640) asks for the NOW CDN's smaller copy: it keeps 320 and 640 px wide versions of every picture beside the
+// 2048 px original (…_webp_320.webp), and cards that load originals make scrolling stall while the phone decodes them
+const img = (src, alt = '', w) => src ? `<img src="${esc(w ? dmSized(src, w) : src)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : '';
+const dmSized = (src, w) => /^https:\/\/(tvs|cms|now)\.dmpcdn\.com\/.+_webp_original\.webp$/.test(src || '') ? src.replace(/_webp_original\.webp$/, `_webp_${w}.webp`) : src;
 const nowBadge = it => it.now ? '<i class="nowb">NOW</i>' : '';
 const chev = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>';
 const head = (title, extra = '') => title ? `<h2 class="shelf-h">${extra}${esc(title)}</h2>` : '';
@@ -27,7 +27,7 @@ function when(t) {
   return `${new Date(t).toLocaleDateString('th-TH', { timeZone: TZ, day: 'numeric', month: 'short' })} ${time}`;
 }
 
-const poster = it => `<a class="poster" ${link(it)}>${nowBadge(it)}${img(it.poster || it.land, it.t)}</a>`;
+const poster = it => `<a class="poster" ${link(it)}>${nowBadge(it)}${img(it.poster || it.land, it.t, 320)}</a>`;
 const row = (items, card) => `<div class="row">${items.map(card).join('')}</div>`;
 const shelf = (s, body, cls = '') => `<section class="shelf ${cls}">${head(s.title, s.icon === 'thunder' ? bolt : '')}${body}</section>`;
 const bolt = '<svg width="24" height="26" viewBox="0 0 24 26"><path fill="#fff" d="M14 0 2 15h8l-2 11 13-16h-8z"/></svg>';
@@ -411,7 +411,7 @@ function continueWatching(s, all) {
   const src = (all.find(x => x.title === 'รายการทีวีแนะนำ') || { items: [] }).items.filter(it => it.land).slice(3, 6);
   const left = ['เหลืออีก 1 ชม. 20 น.', 'เหลืออีก 2 นาที', 'เหลืออีก 35 นาที'], pct = [8, 96, 40];
   return shelf(s, row(src, (it, i) => `<a class="land-card cw" ${link(it)}>
-    <div class="land">${img(it.land, it.t)}<span class="ep">EP.1</span>
+    <div class="land">${img(it.land, it.t, 640)}<span class="ep">EP.1</span>
       <span class="playc"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#fff" d="M7 4v16l13-8z"/></svg></span>
       <span class="left">${left[i]}</span><span class="bar"><i style="width:${pct[i]}%"></i></span></div>
     <div class="cw-t"><span>EP.01 | ${esc(it.t)}</span><svg width="18" height="22" viewBox="0 0 6 22"><circle cx="3" cy="4" r="2" fill="#fff"/><circle cx="3" cy="11" r="2" fill="#fff"/><circle cx="3" cy="18" r="2" fill="#fff"/></svg></div>
@@ -423,7 +423,7 @@ function myList(s, all) {
 }
 
 function landCard(it, label) {
-  return `<a class="land-card" ${link(it)}><div class="land">${img(it.land, it.t)}${label}</div><div class="land-t">${esc(it.t)}</div></a>`;
+  return `<a class="land-card" ${link(it)}><div class="land">${img(it.land, it.t, 640)}${label}</div><div class="land-t">${esc(it.t)}</div></a>`;
 }
 function live(s, onAir) {
   const now = Date.now();
@@ -447,7 +447,7 @@ const moreHead = (title, page) => `<h2 class="shelf-h"><button class="more-h" da
 const evTitle = it => { const m = it.t.match(/^(.+?)\s?:\s(.+)$/); return m ? [m[1], m[2]] : ['', it.t]; };
 function evCard(it) {
   const [c, t] = evTitle(it), comp = c || it.sport, onNow = it.start <= Date.now();
-  return `<a class="ev-card" ${link(it)}><span class="ev-pic">${img(it.land || it.poster, '')}${onNow ? liveBadge : `<i class="ev-time">${dayTime(it.start)}</i>`}</span>
+  return `<a class="ev-card" ${link(it)}><span class="ev-pic">${img(it.land || it.poster, '', 640)}${onNow ? liveBadge : `<i class="ev-time">${dayTime(it.start)}</i>`}</span>
     ${comp ? `<span class="ev-comp">${esc(comp)}</span>` : ''}<span class="ev-t">${esc(t)}</span></a>`;
 }
 const liveBadge = '<i class="live-b"><b></b>Live</i>';
@@ -1013,7 +1013,7 @@ function layoutStack(el) {
 }
 
 const onlyNow = s => `<section class="shelf onlynow">${head(s.title)}${row(s.items, it => `<a class="on-card" ${link(it)}>
-  <div class="land">${nowBadge(it)}${img(it.land, it.t)}</div><h3>${esc(it.t)}</h3><p>${esc(it.syn)}</p></a>`)}</section>`;
+  <div class="land">${nowBadge(it)}${img(it.land, it.t, 640)}</div><h3>${esc(it.t)}</h3><p>${esc(it.syn)}</p></a>`)}</section>`;
 
 const nest = s => `<section class="nest" ${colors(s)}><h2 class="shelf-h">${esc(s.title)}${s.more ? chev : ''}</h2>${row(s.items, poster)}</section>`;
 
@@ -1031,7 +1031,7 @@ function shortsRow(s) {
   return `<section class="shelf shorts" ${colors(s)}>
     <h2 class="shelf-h">${bolt}${esc(s.title)}${s.more ? chev : ''}</h2>
     <p class="shorts-sub">ดูจบไว ตอนละไม่กี่นาที · ปัดขึ้นดูเรื่องถัดไป</p>
-    ${row(s.items, (it, i) => `<a class="poster vcard" data-v="${i}">${img(it.poster, it.t)}
+    ${row(s.items, (it, i) => `<a class="poster vcard" data-v="${i}">${img(it.poster, it.t, 320)}
       <span class="vchip">${phoneIcon}แนวตั้ง</span></a>`)}
   </section>`;
 }
@@ -1102,13 +1102,13 @@ function exclMeta(it) {
 function onlyNowRow(s) {
   const items = s.items.filter(it => it.poster).slice(0, EXCL_MAX);
   if (!items.length) return '';
-  return shelf(s, `<div class="row excl-row">${items.map(it => `<a class="excl-card" ${link(it)}>${img(dmSized(it.poster, 640), it.t)}
+  return shelf(s, `<div class="row excl-row">${items.map(it => `<a class="excl-card" ${link(it)}>${img(it.poster, it.t, 640)}
     <span class="excl-meta">${exclMeta(it)}</span></a>`).join('')}</div>`, 'excl');
 }
 // New looks Top 10: plain poster-size cards with the rank inside the poster: MonoMax-style in ใหม่, Apple TV-style in
 // ใหม่ 2 (CSS .rank-in b).
 const rankingIn = s => shelf(s, row(s.items.slice(0, 10), (it, i) =>
-  `<a class="poster rank-in" ${link(it)}>${nowBadge(it)}${img(it.poster || it.land, it.t)}<b>${i + 1}</b></a>`));
+  `<a class="poster rank-in" ${link(it)}>${nowBadge(it)}${img(it.poster || it.land, it.t, 320)}<b>${i + 1}</b></a>`));
 // New look partners: the coloured partner panels (iQIYI, WeTV, VIU) become one Disney+-style brand hub: brand chips,
 // the chosen partner's mark and tagline over a backdrop in its colours, then its titles. Lemino isn't a partner, so it
 // keeps its own section in the same style without the chips (`own`). Keyed by the feed's shelf title.

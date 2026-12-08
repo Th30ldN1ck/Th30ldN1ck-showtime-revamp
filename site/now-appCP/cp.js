@@ -149,8 +149,8 @@ const ciTag = t => `<i class="pv-tag">${t}</i>`;
 // a poster behind a privilege: open as usual, or blurred with a lock that offers the way in
 const joinAttrs = it => `data-join-sheet data-t="${esc(it.t)}" data-img="${esc(it.poster || it.land)}"`;
 const pvPoster = (it, tag, need) => can(need)
-  ? `<a class="poster" ${link(it)}>${ciTag(tag)}${img(it.poster || it.land, it.t)}</a>`
-  : `<a class="poster locked" ${joinAttrs(it)} data-need="${need}">${ciTag(priceFor(need) ? PRICE_TXT : onlyForShort(need))}${img(it.poster || it.land, it.t)}${lockMark}</a>`;
+  ? `<a class="poster" ${link(it)}>${ciTag(tag)}${img(it.poster || it.land, it.t, 320)}</a>`
+  : `<a class="poster locked" ${joinAttrs(it)} data-need="${need}">${ciTag(priceFor(need) ? PRICE_TXT : onlyForShort(need))}${img(it.poster || it.land, it.t, 320)}${lockMark}</a>`;
 
 const checkins = g => CHECKIN.map((p, d) => {
   const state = g && d < g.today ? 'done' : g && d === g.today ? 'today' : '';
@@ -421,10 +421,10 @@ let HBO_TITLES = [], RAIL = null;
 const hboReady = fetch('/api/now-hbo').then(r => r.json()).then(d => { HBO_TITLES = Array.isArray(d) ? d : []; }).catch(() => {});
 const txHref = it => it.type === 'tv' || it.type === 'movie' ? `href="${NOW_APP}/watch/${it.type}/${it.id}" target="_blank" rel="noopener"` : link(it);
 const txCard = it => /voice/i.test(it.t)
-  ? `<a class="poster tx-card${can(1) ? '' : ' locked'}" data-voice>${ciTag(can(1) ? 'TRUE EXCLUSIVE' : priceFor(1) ? PRICE_TXT : 'ปลดล็อกดูเลย ›')}${img(it.poster, it.t)}${can(1) ? '' : lockMark}</a>`
+  ? `<a class="poster tx-card${can(1) ? '' : ' locked'}" data-voice>${ciTag(can(1) ? 'TRUE EXCLUSIVE' : priceFor(1) ? PRICE_TXT : 'ปลดล็อกดูเลย ›')}${img(it.poster, it.t, 320)}${can(1) ? '' : lockMark}</a>`
   : can(1)
-  ? `<a class="poster tx-card" ${txHref(it)}>${ciTag('TRUE EXCLUSIVE')}${img(it.poster, it.t)}</a>`
-  : `<a class="poster tx-card locked" ${joinAttrs(it)}>${ciTag(priceFor(1) ? PRICE_TXT : 'ปลดล็อกดูเลย ›')}${img(it.poster, it.t)}${lockMark}</a>`;
+  ? `<a class="poster tx-card" ${txHref(it)}>${ciTag('TRUE EXCLUSIVE')}${img(it.poster, it.t, 320)}</a>`
+  : `<a class="poster tx-card locked" ${joinAttrs(it)}>${ciTag(priceFor(1) ? PRICE_TXT : 'ปลดล็อกดูเลย ›')}${img(it.poster, it.t, 320)}${lockMark}</a>`;
 let watching = 12436;
 // the mission strip under the rail's heading: what to watch and the coffee; the whole strip resumes the episode; done = the coupon is waiting
 const missionStrip = () => {
@@ -804,7 +804,7 @@ EXTRA_SHELVES.voice_brand = () => {
       <h2 class="hub-name">${v.main && v.main.logo ? `<img class="hub-logo" src="${esc(v.main.logo)}" alt="The Voice" data-trim>` : '<span class="hub-logo wm-text">The Voice</span>'}</h2>
       <p>${tag}</p>
       <a class="hub-btn" data-voice>ดูทั้งหมด</a></div>
-      ${row(shows, it => `<a class="poster${can(1) ? '' : ' locked'}" data-voice>${img(it.poster, it.t)}${can(1) ? '' : lockMark}</a>`)}
+      ${row(shows, it => `<a class="poster${can(1) ? '' : ' locked'}" data-voice>${img(it.poster, it.t, 320)}${can(1) ? '' : lockMark}</a>`)}
     </div></section>`;
 };
 // the feed's own The Voice shelf would be a second Voice band; this page's (above) ties into the hub

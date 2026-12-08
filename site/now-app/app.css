@@ -272,7 +272,7 @@ body.look-new .bgh .poster { width: 132px; border-radius: 4px; }
 .vcard:active img { transform: scale(.97); }
 .vchip {
   position: absolute; top: 8px; left: 8px; display: flex; align-items: center; gap: 4px; padding: 3px 7px;
-  border-radius: 999px; background: rgba(0,0,0,.55); font-size: 11.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-radius: 999px; background: rgba(0,0,0,.62); font-size: 11.5px;
 }
 
 /* full-screen vertical player */
@@ -579,12 +579,11 @@ body.look-new .phone.scrolled .topbar { box-shadow: 0 1px 0 rgba(255,255,255,.06
 .hf-slide .excl-meta { position: static; }
 
 /* new looks (ใหม่ and ใหม่ 2): the NOW exclusive mark is the white NOW wordmark with a magenta play triangle in the O (img/now-mark-tri.png, cut from the logo) on a
-   small frosted-glass pill in the top-left corner, instead of the pink block; the badge's "NOW" text is hidden */
+   small dark glass pill in the top-left corner (no backdrop blur: dozens of them on a page made scrolling heavy on iPhones), instead of the pink block; the badge's "NOW" text is hidden */
 body.look-new .nowb {
   top: 7px; left: 7px; width: 42px; height: 20px; padding: 0; border-radius: 999px; font-size: 0; color: transparent;
-  background: url(/img/now-mark-tri.png) center / auto 9px no-repeat, rgba(16,16,20,.5);
+  background: url(/img/now-mark-tri.png) center / auto 9px no-repeat, rgba(16,16,20,.66);
   box-shadow: inset 0 0 0 .5px rgba(255,255,255,.35), 0 2px 8px rgba(0,0,0,.25);
-  backdrop-filter: blur(12px) saturate(170%); -webkit-backdrop-filter: blur(12px) saturate(170%);
 }
 body.look-new .when .nowb { width: 40px; height: 19px; }
 
@@ -694,7 +693,7 @@ body.look-apple .hf::after { background: linear-gradient(rgba(0,0,0,.62), rgba(0
 .tv-card { width: 264px; }
 .ev-pic, .tv-pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
 .ev-pic > img, .tv-pic > img { width: 100%; height: 100%; object-fit: cover; }
-.ev-time { position: absolute; top: 8px; left: 8px; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+.ev-time { position: absolute; top: 8px; left: 8px; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.72);
   font-style: normal; font-size: 11px; font-weight: 600; }
 .ev-comp { margin-top: 7px; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #9ca3af;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -702,7 +701,7 @@ body.look-apple .hf::after { background: linear-gradient(rgba(0,0,0,.62), rgba(0
 .tv-tile { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(120% 90% at 30% 20%, #3a0d1e, #14080d 55%, #0b0b0d); }
 .tv-tile img { max-width: 52%; max-height: 42%; object-fit: contain; }
 .tv-lock { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
-  background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+  background: rgba(0,0,0,.72); }
 .tv-left i { position: absolute; right: 8px; bottom: 10px; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.75); font-style: normal; font-size: 11px; font-weight: 700; }
 .tv-left u { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.25); }
 .tv-left s { display: block; height: 100%; background: #fff; }
@@ -795,7 +794,7 @@ body:not(.look-apple) .mpage.out { transform: translateY(16px) scale(.98); opaci
 .sc-pic { position: relative; flex: none; width: 162px; height: 96px; border-radius: 6px; overflow: hidden; background: #191818; }
 .sc-pic > img { width: 100%; height: 100%; object-fit: cover; }
 .sc-badge { position: absolute; z-index: 1; top: 8px; left: 8px; display: flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: 4px;
-  background: rgba(0,0,0,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-style: normal; font-size: 12px; line-height: 18px; color: #fff; }
+  background: rgba(0,0,0,.5); font-style: normal; font-size: 12px; line-height: 18px; color: #fff; }
 /* the title: an optional one-line grey competition, then the event (up to 3 lines) */
 .sc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; font-weight: 500; line-height: 21px; color: #fff; }
 .sc-t > span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
