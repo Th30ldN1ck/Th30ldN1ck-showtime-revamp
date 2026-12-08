@@ -79,8 +79,8 @@ function liveHero(shelves) {
 // vs New Zealand") and each side gets its flag, or a monogram crest in a colour of its own; titles that aren't a match
 // show the competition and the event name instead.
 function matchOf(t) {
-  // "competition : event", or "competition: event" as the Thai titles write it
-  const cm = t.match(/^(.+?)\s?:\s(.+)$/), [comp, rest] = cm ? [cm[1], cm[2]] : ['', t];
+  // "competition : event", "competition: event" as the Thai titles write it, or "competition - event"
+  const cm = t.match(/^(.+?)(?:\s?:\s|\s[-–]\s)(.+)$/), [comp, rest] = cm ? [cm[1], cm[2]] : ['', t];
   const sides = rest.split(/\s+(?:vs\.?|v\.?|พบ)\s+/i);   // Thai titles write "อิหร่าน พบ เลบานอน"
   return sides.length === 2 ? { comp: comp.trim(), sides: sides.map(x => x.trim()) } : { comp: comp.trim(), event: rest.trim() };
 }
