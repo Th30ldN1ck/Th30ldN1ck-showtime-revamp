@@ -543,10 +543,8 @@ body.look-new .phone.scrolled .topbar { box-shadow: 0 1px 0 rgba(255,255,255,.06
 }
 
 /* hero transitions: parallax art (app.js sets .hc-art translateX; the art is wider than the card to have room),
-   a slow zoom on the current slide, and its content rising in one piece after another */
+   and its content rising in one piece after another (no zoom: it distracted) */
 .hc-art { inset: 0 -14%; will-change: transform; }
-.hc-art img { transition: transform 6s linear; }
-.hc-card.on .hc-art img { transform: scale(1.07); }
 /* the shading under the text comes and goes with the text, so a card never shows an empty dark half while it slides in */
 .hc-card::before { opacity: 0; transition: opacity .2s ease; }
 .hc-card.on::before { opacity: 1; transition: opacity .3s ease; }
@@ -558,7 +556,6 @@ body.look-new .phone.scrolled .topbar { box-shadow: 0 1px 0 rgba(255,255,255,.06
 .hc-card.on .hc-body > :nth-child(4) { transition-delay: .16s; }
 .hc-track.instant *, .hc-track.instant *::before, .hc-track.instant { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .hc-card.on .hc-art img { transform: none; }
   .hc-body > *, .hc-card.on .hc-body > * { transition: none; transform: none; }
 }
 

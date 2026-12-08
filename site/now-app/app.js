@@ -7,6 +7,9 @@ const TZ = 'Asia/Bangkok';
 
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : '';
+// the NOW CDN keeps 320 and 640 px wide copies of every picture beside the 2048 px original (…_webp_320.webp); the big
+// Only on NOW cards take the 640 one, so a fling doesn't stall decoding originals
+const dmSized = (src, w) => /^https:\/\/tvs\.dmpcdn\.com\/.+_webp_original\.webp$/.test(src || '') ? src.replace(/_webp_original\.webp$/, `_webp_${w}.webp`) : src;
 const nowBadge = it => it.now ? '<i class="nowb">NOW</i>' : '';
 const chev = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>';
 const head = (title, extra = '') => title ? `<h2 class="shelf-h">${extra}${esc(title)}</h2>` : '';
@@ -1099,7 +1102,7 @@ function exclMeta(it) {
 function onlyNowRow(s) {
   const items = s.items.filter(it => it.poster).slice(0, EXCL_MAX);
   if (!items.length) return '';
-  return shelf(s, `<div class="row excl-row">${items.map(it => `<a class="excl-card" ${link(it)}>${img(it.poster, it.t)}
+  return shelf(s, `<div class="row excl-row">${items.map(it => `<a class="excl-card" ${link(it)}>${img(dmSized(it.poster, 640), it.t)}
     <span class="excl-meta">${exclMeta(it)}</span></a>`).join('')}</div>`, 'excl');
 }
 // New looks Top 10: plain poster-size cards with the rank inside the poster: MonoMax-style in ใหม่, Apple TV-style in
