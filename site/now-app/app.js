@@ -302,7 +302,7 @@ function wireHeroCards(screen) {
   track.addEventListener('scrollend', settle);
   // tick the live status lines (countdowns)
   clearInterval(countTimer);
-  countTimer = setInterval(() => sec.querySelectorAll('.hc-status').forEach(el => {
+  countTimer = setInterval(() => sec.seen && sec.querySelectorAll('.hc-status').forEach(el => {
     el.innerHTML = liveStatus({ start: +el.dataset.start, ch: el.dataset.ch });
   }), 1000);
   sec.addEventListener('click', e => {
@@ -317,12 +317,13 @@ function wireHeroCards(screen) {
     });
   });
   // autoplay every 5 s; any touch, drag or wheel pauses it, and it resumes 5 s after the person stops
-  const play = () => { sec.classList.remove('held'); clearInterval(heroTimer); heroTimer = setInterval(() => { if (!touching) go(cur + 1, true); }, 5000); };
+  const play = () => { sec.classList.remove('held'); clearInterval(heroTimer); heroTimer = setInterval(() => { if (!touching && sec.seen) go(cur + 1, true); }, 5000); };
   const hold = () => { sec.classList.add('held'); clearInterval(heroTimer); clearTimeout(idle); idle = setTimeout(play, 5000); };
   track.addEventListener('touchstart', () => { touching = true; hold(); }, { passive: true });
   track.addEventListener('touchend', () => { touching = false; hold(); if (!('onscrollend' in window)) fallback = setTimeout(settle, 250); });
   track.addEventListener('pointerdown', hold);
   track.addEventListener('wheel', hold, { passive: true });
+  watchSeen(sec);
   play();
 }
 
@@ -365,7 +366,7 @@ function wireHeroFade(screen) {
     cur = to;
     drawCtas();
   };
-  const play = () => { sec.classList.remove('held'); clearInterval(heroTimer); heroTimer = setInterval(() => show(cur + 1, 1), 5000); };
+  const play = () => { sec.classList.remove('held'); clearInterval(heroTimer); heroTimer = setInterval(() => { if (sec.seen) show(cur + 1, 1); }, 5000); };
   const hold = () => { sec.classList.add('held'); clearInterval(heroTimer); clearTimeout(idle); idle = setTimeout(play, 5000); };
   // drag: the current logo follows the finger; past 50px it commits to the next/previous slide
   let x0 = null, dx = 0;
@@ -400,9 +401,10 @@ function wireHeroFade(screen) {
     drawCtas();
   });
   clearInterval(countTimer);
-  countTimer = setInterval(() => sec.querySelectorAll('.hc-status').forEach(el => {
+  countTimer = setInterval(() => sec.seen && sec.querySelectorAll('.hc-status').forEach(el => {
     el.innerHTML = liveStatus({ start: +el.dataset.start, ch: el.dataset.ch });
   }), 1000);
+  watchSeen(sec);
   play();
 }
 
@@ -1260,6 +1262,9 @@ function trimLogo(el) {
 }
 
 let heroTimer, countTimer;
+// the hero's autoplay and live countdowns only run while it's on screen: scrolled away, their slide changes, glow
+// crossfades and DOM writes every second were still costing frames on iPhones mid-scroll
+const watchSeen = sec => { sec.seen = true; new IntersectionObserver(([e]) => { sec.seen = e.isIntersecting; }).observe(sec); };
 function wire(screen) {
   clearInterval(heroTimer);
   const track = screen.querySelector('.hero-track');
@@ -1542,8 +1547,13 @@ document.addEventListener('pointerdown', e => {
   const a = card && (card.matches('a[href]') ? card : card.querySelector('a[href*="/watch/"]'));
   const key = card && (card.dataset.watch || (card.matches('.hf') && (card.querySelector('.hf-art.on') || {}).dataset.watch) || (a && watchKey(a.getAttribute('href'))));
   const t = key && TITLES.get(key);
-  if (t && (t.land || t.poster)) new Image().src = t.land || t.poster;
+  // only for a press that stays a press: a swipe that starts on a card turns into a scroll (pointercancel) before
+  // this fires, so swiping a rail doesn't start downloading full-size pictures
+  clearTimeout(PRELOAD);
+  if (t && (t.land || t.poster)) PRELOAD = setTimeout(() => { new Image().src = t.land || t.poster; }, 150);
 }, true);
+let PRELOAD;
+document.addEventListener('pointercancel', () => clearTimeout(PRELOAD), true);
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function growFrom(layer, card) {
   const c = card.getBoundingClientRect(), box = layer.getBoundingClientRect(), z = box.width / layer.offsetWidth || 1;   // the phone frame may be scaled
