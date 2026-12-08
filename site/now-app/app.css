@@ -318,7 +318,7 @@ body.look-new .bgh .poster { width: 132px; border-radius: 4px; }
 @media (max-width: 500px) { .vp-top { top: 12px; } .vp-info { bottom: 40px; } .vp-bar { bottom: 22px; } }
 
 /* new look: Only on NOW, Disney+ "Recommended For You"-style tall cards */
-.excl-row { gap: 12px; scroll-snap-type: x mandatory; }
+.excl-row { gap: 12px; }   /* proximity snap from .row: a fling runs free, then settles on the nearest card */
 .excl-card {
   position: relative; flex: none; width: 262px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden;
   background: var(--card);
