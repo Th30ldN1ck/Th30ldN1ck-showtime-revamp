@@ -1554,6 +1554,29 @@ document.addEventListener('pointerdown', e => {
 }, true);
 let PRELOAD;
 document.addEventListener('pointercancel', () => clearTimeout(PRELOAD), true);
+// Rails load all their pictures once the row comes within a screen of view, and decode them off the main thread, so a
+// fast swipe never reaches a card whose picture is still loading: on iPhones the row froze on the empty card while it
+// loaded and decoded, then jumped ahead. Rows added later (see more pages, category pages) are picked up as they appear.
+const warm = (es, obs) => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  obs.unobserve(e.target);
+  e.target.querySelectorAll('img[loading="lazy"]').forEach(im => {
+    im.loading = 'eager';
+    const go = () => im.decode && im.decode().catch(() => {});
+    im.complete ? go() : im.addEventListener('load', go, { once: true });
+  });
+});
+// one observer per scrolling area (the home, a see more page…): the head start has to be measured inside it, as the
+// browser window would see nothing past the area's edge
+const ROW_WARM = new Map();
+const scroller = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p; return null; };
+const warmRows = root => (root.matches && root.matches('.row') ? [root] : []).concat([...(root.querySelectorAll ? root.querySelectorAll('.row') : [])]).forEach(r => {
+  const box = scroller(r);
+  if (!ROW_WARM.has(box)) ROW_WARM.set(box, new IntersectionObserver(warm, { root: box, rootMargin: '100% 0px' }));
+  ROW_WARM.get(box).observe(r);
+});
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && warmRows(n)))).observe(document.body, { childList: true, subtree: true });
+warmRows(document.body);
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function growFrom(layer, card) {
   const c = card.getBoundingClientRect(), box = layer.getBoundingClientRect(), z = box.width / layer.offsetWidth || 1;   // the phone frame may be scaled
