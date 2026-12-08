@@ -1,4 +1,4 @@
-// TVS NOW × CP concept: the now-app home (ใหม่ 2) with "ใหม่บน NOW" moved up into the header pills, and its tab-bar
+// TVS NOW × CP concept: the now-app home (ใหม่) with "ใหม่บน NOW" moved up into the header pills, and its tab-bar
 // slot given to True Privilege, a space for what being a True / CP customer unlocks, with a game layer (points and
 // level, daily check-in, weekly quests). A "ดูในฐานะ" switch in the demo ribbon (?as=true|cp|ais) shows the same app
 // to a True customer, a CP-group member who isn't on True, and someone on another network, who sees what they're

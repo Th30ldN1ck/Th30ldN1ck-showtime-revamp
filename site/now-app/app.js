@@ -1334,7 +1334,7 @@ function clock() {
 const LOOK_KEY = 'now-app-look';
 // classic = the current app; new = the tidied home; apple = the tidied home with an Apple TV-style full-bleed hero
 const LOOKS = ['classic', 'new', 'apple'];
-// A page can pin one look with <body data-look> (the now-appCP concept is ใหม่ 2 only).
+// A page can pin one look with <body data-look> (the now-appCP concept is ใหม่ only).
 let LOOK = (() => {
   if (document.body.dataset.look) return document.body.dataset.look;
   const q = new URLSearchParams(location.search).get('look');
@@ -1387,7 +1387,7 @@ const NAV = {
     ['ภาพยนตร์', navIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'), 'movie'],
     ['ซีรีส์', navIcon('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/>'), 'series'],
     ['กีฬา', navIcon('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'), 'sport'],
-    ['ไลฟ์สด', navIcon('<circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'), 'live'],
+    ['ไลฟ์สด', navIcon('<path d="M10.4 9.6v4.8l4-2.4z" fill="currentColor" stroke-width="1.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'), 'live'],
   ],
 };
 // a destination with a page (third entry) opens it: ไลฟ์สด → the live & upcoming see more page (ใหม่ 2: the schedule)

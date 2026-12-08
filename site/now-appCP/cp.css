@@ -9,6 +9,8 @@
 
 /* the privilege tab: white label on a CI-tinted selection pill */
 .tabbar a[data-priv].on { color: #fff; }
+/* the True wordmark (True Corporation logo, one colour so it greys and lights up like the other tab icons) */
+.tabbar a svg.tab-true { width: 35px; height: 26px; }
 .phone.priv-open .tab-ind { background: linear-gradient(115deg, rgba(238,28,37,.6), rgba(138,43,226,.55), rgba(0,149,255,.6)); }
 /* the home header (logo, pills) belongs to the home tab */
 .phone.priv-open .topbar { display: none; }
