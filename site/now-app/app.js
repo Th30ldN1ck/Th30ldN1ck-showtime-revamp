@@ -78,11 +78,23 @@ function liveHero(shelves) {
 // the middle. The feed has no team data or logos, so the sides come from the event title ("2027 AOFC WFCQ : Australia
 // vs New Zealand") and each side gets its flag, or a monogram crest in a colour of its own; titles that aren't a match
 // show the competition and the event name instead.
+// The mini app's parseMatch (tvs-now-dazn src/lib/teams.ts, whose `npm run check:titles` runs every live title through
+// it): "UCL 26/27: A vs B", Thai "...: A พบ B", "CEV 2026/27 Men :A vs B", "IFF ... 2026 - A vs B", volleyball's gender
+// on the first side ("V-League 2026/27: M Korean Air vs ..."), a round after the second ("CU vs RU SF2"). A side that
+// still reads like a competition means a title shape we don't know yet: the card shows the plain event, never a wrong team.
+const NOT_A_SIDE = /[:|·•]|\s\/\s|\b(?:19|20)\d{2}\b|\b\d{2}\/\d{2}\b|\b(?:championships?|league|cup|world|tournament|series)\b/i;
 function matchOf(t) {
-  // "competition : event", "competition: event" as the Thai titles write it, or "competition - event"
-  const cm = t.match(/^(.+?)(?:\s?:\s|\s[-–]\s)(.+)$/), [comp, rest] = cm ? [cm[1], cm[2]] : ['', t];
-  const sides = rest.split(/\s+(?:vs\.?|v\.?|พบ)\s+/i);   // Thai titles write "อิหร่าน พบ เลบานอน"
-  return sides.length === 2 ? { comp: comp.trim(), sides: sides.map(x => x.trim()) } : { comp: comp.trim(), event: rest.trim() };
+  t = t.trim();
+  const m = t.match(/\s*:(?!\d)\s*|\s+[-–|/·•]\s+/);   // not a kick-off time's colon ("20:45"); "Bodo/Glimt" keeps its slash
+  let comp = m && m.index ? t.slice(0, m.index).trim() : '';
+  const rest = m && m.index ? t.slice(m.index + m[0].length).trim() : t;
+  const parts = rest.split(/\s+(?:vs\.?|v\.?|พบ)\s+/i);   // Thai titles write "อิหร่าน พบ เลบานอน"
+  if (parts.length !== 2) return { comp, event: rest };
+  let [a, b] = parts.map(x => x.trim());
+  const g = a.match(/^([MW])\s+(?=\S)/), gender = g && (g[1] === 'M' ? 'Men' : 'Women');
+  if (g) { a = a.slice(g[0].length); if (!new RegExp(`\\b${gender}\\b`, 'i').test(comp)) comp = `${comp} ${gender}`.trim(); }
+  b = b.replace(/\s+((?:SF|QF|R)\.?\s?\d+|Final|\(T\.\d+\))$/i, '');
+  return !a || !b || NOT_A_SIDE.test(a) || NOT_A_SIDE.test(b) ? { comp, event: rest } : { comp, sides: [a, b] };
 }
 // national teams get their flag (flagcdn.com); clubs and anything unknown keep the monogram
 const FLAGS = {
