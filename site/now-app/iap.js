@@ -101,17 +101,19 @@ function packagePage(w) {
 }
 
 // ---- the App Store's purchase sheet: double-click the side button (here: tap the hint or the button glyph), then
-// Apple's "You're all set." alert; OK takes you back to the title ----
-function appStoreSheet(plan, done) {
-  const start = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// Apple's "You're all set." alert; OK takes you back to the title. `change` (now-appCP's package switch) labels an
+// upgrade or downgrade, its start date and Apple's note on what happens to the current plan ----
+function appStoreSheet(plan, done, change) {
+  const start = (change && change.start) || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const sh = document.createElement('div');
   sh.className = 'as-sheet';
   sh.innerHTML = `<div class="as-card">
       <div class="as-top"><b>App Store</b><button class="as-x" aria-label="Cancel">${iapIcon.close}</button></div>
       <div class="as-box">
         <div class="as-item"><span class="as-icon"><img src="/img/now-mark.png" alt=""></span>
-          <div><b>${plan.name}</b><span>TrueVisions NOW - Premium sport, movies... <i>13+</i></span><span>Subscription</span></div></div>
+          <div><b>${plan.name}</b><span>TrueVisions NOW - Premium sport, movies... <i>13+</i></span><span>${change ? change.label : 'Subscription'}</span></div></div>
         <div class="as-price"><b>${baht(plan.price)}.00 per month</b><span>Starting on ${start}</span></div>
+        ${change ? `<p class="as-fine as-change">${change.note}</p>` : ''}
         <p class="as-fine">Cancel at any time in Settings &gt; Apple Account at least one day before each renewal date. Plan automatically renews until cancelled.</p>
         <p class="as-acct">Account: ${ACCOUNT.apple}</p>
       </div>

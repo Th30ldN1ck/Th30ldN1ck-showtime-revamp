@@ -36,8 +36,7 @@
 @media (max-width: 500px) { .priv { padding-top: 16px; } }
 
 .pv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 var(--pad) 16px; }
-.pv-head span { font-size: 14px; color: rgba(255,255,255,.75); }
-.pv-head h1 { margin: 2px 0 0; font-size: 32px; font-weight: 700; letter-spacing: -.5px; line-height: 1.1; }
+.pv-head span { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.8); }
 
 /* membership card: the CI key visual in miniature, with points and the level bar */
 .pv-card {
@@ -134,12 +133,8 @@
 .rw.off .rw-foot { justify-content: flex-start; }
 
 /* earn more: the game layer, grouped under one heading with the level bar */
-.pv-earn { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); }
-.earn-h { padding: 0 var(--pad); margin-bottom: 4px; }
-.earn-h h2 { margin: 0; font-size: 20px; font-weight: 700; }
-.earn-h p { display: flex; align-items: center; gap: 4px; margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
-.earn-h p b { color: #fff; }
-.earn-h p svg { width: 14px; height: 14px; }
+.pv-earn > .pv-sub:first-of-type { margin-top: 14px; }
+.pv-now > .pv-sub { margin-top: 18px; }
 .pv-sub { margin-top: 22px; }
 .pv-sub h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; padding: 0 var(--pad); font-size: 16px; font-weight: 700; }
 .pv-sub h3 small { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
@@ -748,3 +743,140 @@ body.clean .demo { display: none; }
 .ms-go svg { width: 12px; height: 12px; }
 .tx-quest.ms.done { background: rgba(0,0,0,.36); }
 
+/* แพ็กเกจของฉัน: the four NOW packages as reward-style tickets (.rw): CI icon tile, price and button in the dashed foot;
+   the recommended one wears the CI gradient as its border, the one you have a white outline */
+.rw.plan { width: 176px; cursor: pointer; }
+.rw.plan.rec { border: 1.5px solid transparent; box-shadow: none; background: linear-gradient(#1d1d20, #1d1d20) padding-box, var(--ci) border-box; }
+.rw.plan .rw-ico { color: #fff; }
+.plan-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.plan-top em { padding: 2px 9px; border-radius: 999px; background: var(--ci); font-style: normal; font-size: 11px; font-weight: 700; }
+.plan-top em.on { background: #fff; color: #111; }
+.rw-foot strong { font-size: 18px; font-weight: 800; color: #fff; }
+.rw-foot strong small { margin-left: 2px; font-size: 11px; font-weight: 400; color: var(--muted); }
+.plan-on { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; }
+/* upgrade state: the plan you have as the focus card, the others to switch to underneath (upgrades show what they add) */
+.plan-cur { display: flex; align-items: center; gap: 12px; margin: 0 var(--pad); padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.06); }
+.plan-cur .rw-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; color: #fff; }
+.plan-cur .rw-ico svg { width: 19px; height: 19px; }
+.plan-cur-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.plan-cur-t b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 700; }
+.plan-cur-t strong { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.plan-cur-t strong small { margin-left: 1px; font-size: 11px; font-weight: 400; color: var(--muted); }
+.plan-cur-t > small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.plan-cur-t .plan-cur-next { color: #fff; }
+.plan-sub { margin: 20px var(--pad) 10px; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); }
+.plan-gain { font-size: 13px !important; font-weight: 700; line-height: 1.35; background: var(--ci-text); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.rw.plan.down { opacity: .7; }
+.rw-foot button.ghost { background: rgba(255,255,255,.12); }
+.rw-foot strong { white-space: nowrap; }
+/* special True price: the regular price struck through above the True one */
+.rw-foot strong s { display: block; font-size: 11px; font-weight: 400; color: var(--muted); line-height: 1.1; }
+.plan-cur-t strong s { margin-right: 5px; font-size: 11px; font-weight: 400; color: var(--muted); }
+.plan-deal { display: flex; align-items: center; gap: 6px; margin: -4px var(--pad) 12px; font-size: 12px; font-weight: 700; background: var(--ci-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+a.plan-deal { cursor: pointer; }
+.plan-deal b { margin-left: auto; font-size: 12px; }
+.rw-foot strong .plan-tp { display: block; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.1; background: var(--ci-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plan-deal svg { width: 14px; height: 14px; flex: none; color: #ff4f8b; }
+/* sport upsell sheet: the match, why it's locked for this plan, one upgrade button */
+.up-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+.up-kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: #ff5a5f; }
+.up-kicker .live { width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; }
+.vh-sheet .up-pic + .up-kicker + h3 + p { margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+.pv-sheet-card img.up-pic { width: 100%; aspect-ratio: 16 / 9; margin: 0 0 12px; box-shadow: none; }
+/* the detail page's line for a sport title the plan doesn't cover */
+.dt-up { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 13px; cursor: pointer; }
+.dt-up svg { flex: none; width: 16px; height: 16px; }
+.dt-up span { flex: 1; min-width: 0; color: rgba(255,255,255,.8); }
+.dt-up b { flex: none; background: var(--ci-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* members' events: booking sheet (details, seats), the ticket, cancel and the waitlist */
+.ev-foot button.on { background: rgba(255,255,255,.14); color: #fff; }
+.ev-foot small svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 2px; }
+.ev.full .ev-foot small { color: #ff7a7a; }
+.ev-sh { text-align: left; }
+.ev-sh h3, .ev-sh > p, .ev-sh .up-kicker { text-align: left; }
+.ev-sh .up-kicker.ev-k { color: #ff6fb5; }
+.ev-dl { margin: 12px 0 14px; padding: 0; }
+.ev-dl div { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+.ev-dl dt { flex: none; width: 72px; color: var(--muted); }
+.ev-dl dd { margin: 0; flex: 1; line-height: 1.45; }
+.ev-dl dd small { display: block; color: var(--muted); font-size: 12px; }
+.ev-n { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.07); }
+.ev-n > span:first-child { font-size: 12px; color: var(--muted); }
+.ev-n > span:first-child b { display: block; font-size: 14px; color: #fff; }
+.ev-step { display: flex; align-items: center; gap: 12px; }
+.ev-step b { min-width: 14px; text-align: center; font-size: 17px; }
+.ev-step button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 18px; cursor: pointer; }
+.ev-step button:disabled { opacity: .35; cursor: default; }
+.ev-done { display: flex; align-items: center; gap: 6px; margin: 0 0 10px !important; color: #4cd964 !important; font-weight: 700; }
+.ev-sh .vh-ticket { margin: 6px auto 4px; }
+.ev-sh .pv-cta2 { width: 100%; margin-top: 4px; }
+.ev-cancel { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: none; color: #ff6b6b; font: 600 14px 'Better Together', sans-serif; cursor: pointer; }
+/* rewards: claimed state on the card, and each reward's sheet */
+.rw.claimed .rw-foot button { background: rgba(255,255,255,.14); }
+.rw-sh .rw-ico.big, .rw-sh .rw-logo.big { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 12px; color: #fff; }
+.rw-sh .rw-logo.big img { width: 70%; height: 70%; margin: 0; box-shadow: none; aspect-ratio: auto; object-fit: contain; }
+.rw-sh .rw-logo.big.icon img { width: 100%; height: 100%; object-fit: cover; }
+.rw-sh h3 { margin-bottom: 4px; }
+.rw-coupon { margin: 4px 0 14px; padding: 16px; border-radius: 14px; background: #fff; color: #111; text-align: center; }
+.rw-coupon .pl-barcode { margin: 0; }
+.rw-coupon > small { display: block; margin-top: 8px; font-size: 12px; color: #555; }
+.rw-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,.3); }
+.rw-code b { font-size: 20px; letter-spacing: .08em; }
+.rw-code button { padding: 7px 14px; border: 0; border-radius: 999px; background: #fff; color: #111; font: 700 12px 'Better Together', sans-serif; cursor: pointer; }
+.rw-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 14px; }
+.rw-picks button { position: relative; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #222; cursor: pointer; box-shadow: inset 0 0 0 0 #fff; }
+.rw-picks img { display: block; width: 100% !important; aspect-ratio: 2 / 3; object-fit: cover; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.rw-picks button.on { outline: 2.5px solid #fff; outline-offset: -2.5px; }
+.rw-picks button.on img { opacity: .7; }
+.rw-picks i { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #111; }
+.rw-sh .pv-cta:disabled { opacity: .5; cursor: default; }
+.rw-sh img.rw-movie { width: 120px; aspect-ratio: 2 / 3; margin: 0 0 12px; }
+.rw-seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+.rw-seats > * { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 4px; border: 0; border-radius: 12px; background: rgba(255,255,255,.07); color: #fff; font: inherit; text-align: center; }
+.rw-seats i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.12); font-style: normal; font-size: 18px; }
+.rw-seats i svg { width: 18px; height: 18px; }
+.rw-seats .on i { background: var(--ci); }
+.rw-seats b { font-size: 12px; }
+.rw-seats small { font-size: 10.5px; color: var(--muted); }
+.rw-seats button { cursor: pointer; box-shadow: inset 0 0 0 1.5px dashed rgba(255,255,255,.2); outline: 1.5px dashed rgba(255,255,255,.22); outline-offset: -1.5px; }
+
+/* ของฉัน: the package row and the rights fold as one block; เปลี่ยน opens the other plans in a sheet */
+.pv-mine .pv-fold { margin-top: 8px; }
+.pv-mine .plan-sub { display: flex; align-items: baseline; margin-top: 20px; }
+.pv-mine .plan-sub small { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.plan-chg { flex: none; align-self: center; padding: 6px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font: 700 12px 'Better Together', sans-serif; cursor: pointer; }
+.pv-sheet .plan-deal { margin: 12px 0 0; }
+.plan-opts { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+.plan-opt { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.06); cursor: pointer; }
+.plan-opt.rec { border: 1.5px solid transparent; background: linear-gradient(#1f1f22, #1f1f22) padding-box, var(--ci) border-box; }
+.plan-opt.down { opacity: .7; }
+.plan-opt .rw-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; color: #fff; }
+.plan-opt .rw-ico svg { width: 19px; height: 19px; }
+.plan-opt-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.plan-opt-t b { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.plan-opt-t b em { padding: 1px 7px; border-radius: 999px; background: var(--ci); font-style: normal; font-size: 10px; }
+.plan-opt-t small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.plan-opt-p { flex: none; display: grid; justify-items: end; gap: 1px; }
+.plan-opt-p strong { font-size: 16px; white-space: nowrap; }
+.plan-opt-p strong small { margin-left: 1px; font-size: 11px; font-weight: 400; color: var(--muted); }
+.plan-opt-p > small { font-size: 12px; font-weight: 700; color: var(--ci-blue); }
+
+
+/* type scale for the privilege tab: one size per role, so cards, rows and sections read alike.
+   section 20 · sub-head 16 · item title 15 bold · price 18 · body 12 · action 12 bold · tag 11 bold (the font has 400/500/700) */
+#priv { --fs-h2: 20px; --fs-h3: 16px; --fs-title: 15px; --fs-price: 18px; --fs-body: 12px; --fs-tag: 11px; }
+#priv .pv-sec h2 { font-size: var(--fs-h2); font-weight: 700; }
+#priv .pv-sub h3, #priv .plan-sub { font-size: var(--fs-h3); font-weight: 700; color: #fff; }
+#priv .rw > b, #priv .ev > b, #priv .fold-t b, #priv .ent-body b, #priv .q-body b, #priv .pv-cp b,
+#priv .plan-cur-t b, #priv .plan-cur-t strong, #priv .wm-sim { font-size: var(--fs-title); font-weight: 700; }
+#priv .pv-sec h2 small, #priv .pv-sub h3 small, #priv .plan-sub small, #priv .rw > span, #priv .ev-where, #priv .fold-t,
+#priv .ent-body small, #priv .ent-state, #priv .plan-cur-t > small, #priv .pv-cp span, #priv .rw-foot, #priv .rw-foot small,
+#priv .ev-foot, #priv .ev-foot small, #priv .wm-top span, #priv .pv-xp-note, #priv .plan-deal, #priv .q-side small,
+#priv .ck span, #priv .pv-linked span, #priv .ent-more, #priv .pv-foot { font-size: var(--fs-body); }
+#priv .plan-gain { font-size: var(--fs-body) !important; font-weight: 700; }
+#priv .rw-foot button, #priv .ev-foot button, #priv .plan-chg, #priv .q-side em, #priv .pv-cp em, #priv .wm-stop em,
+#priv .ent-go { font-size: var(--fs-body); font-weight: 700; }
+#priv .pv-tag, #priv .ev-kind, #priv .ev-date, #priv .plan-top em, #priv .ent-on i, #priv .wm-sim small { font-size: var(--fs-tag); font-weight: 700; }
+#priv .rw-foot strong { font-size: var(--fs-price); font-weight: 700; }
+#priv .rw-foot strong small, #priv .rw-foot strong s, #priv .plan-cur-t strong small, #priv .plan-cur-t strong s { font-size: var(--fs-tag); font-weight: 400; }
+#priv .ev-foot small b, #priv .rw-foot small b { font-size: inherit; }
